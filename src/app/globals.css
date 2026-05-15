@@ -1,0 +1,94 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-cyber-darker text-cyber-blue antialiased;
+  }
+
+  ::selection {
+    @apply bg-cyber-blue/30 text-white;
+  }
+}
+
+@layer components {
+  .btn-cyber {
+    @apply border border-cyber-blue/40 bg-cyber-blue/10 text-cyber-blue font-mono tracking-wide
+      hover:border-cyber-blue hover:bg-cyber-blue/20 transition-all duration-200
+      disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .input-cyber {
+    @apply bg-black/40 border border-cyber-blue/30 text-cyber-blue placeholder:text-cyber-blue/50
+      px-3 py-2 focus:outline-none focus:border-cyber-blue focus:ring-1 focus:ring-cyber-blue/50;
+  }
+
+  .card-cyber {
+    @apply bg-black/60 backdrop-blur-md border border-cyber-green/30;
+    box-shadow: 0 0 15px rgba(0, 255, 65, 0.12) inset, 0 0 20px rgba(0, 0, 0, 0.5);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .card-cyber::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.22) 50%),
+      linear-gradient(90deg, rgba(255, 0, 0, 0.05), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.05));
+    background-size: 100% 2px, 3px 100%;
+    pointer-events: none;
+  }
+}
+
+@layer utilities {
+  @keyframes matrix-drift {
+    0% {
+      background-position: 0 0, 0 0;
+    }
+
+    100% {
+      background-position: 0 30px, 30px 0;
+    }
+  }
+
+  .bg-cyber-darker { background-color: #050505; }
+  .bg-cyber-dark { background-color: #0a0a0a; }
+
+  .text-cyber-blue { color: #00f0ff; }
+  .text-cyber-pink { color: #ff00ff; }
+  .text-cyber-green { color: #00ff41; }
+
+  .border-cyber-blue { border-color: #00f0ff; }
+  .border-cyber-pink { border-color: #ff00ff; }
+  .border-cyber-green { border-color: #00ff41; }
+
+  .text-glow-blue {
+    text-shadow: 0 0 10px rgba(0, 240, 255, 0.75), 0 0 20px rgba(0, 240, 255, 0.5);
+  }
+
+  .text-glow-pink {
+    text-shadow: 0 0 10px rgba(255, 0, 255, 0.75), 0 0 20px rgba(255, 0, 255, 0.5);
+  }
+
+  .text-glow-green {
+    text-shadow: 0 0 10px rgba(0, 255, 65, 0.75), 0 0 20px rgba(0, 255, 65, 0.5);
+  }
+
+  .matrix-bg {
+    background-image:
+      linear-gradient(rgba(0, 255, 65, 0.08) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0, 255, 65, 0.08) 1px, transparent 1px);
+    background-size: 30px 30px;
+    background-position: center center;
+    animation: matrix-drift 12s linear infinite;
+  }
+
+  .matrix-vignette {
+    background:
+      radial-gradient(circle at 50% 20%, rgba(0, 255, 65, 0.15), transparent 55%),
+      linear-gradient(to bottom, rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.75));
+  }
+}
